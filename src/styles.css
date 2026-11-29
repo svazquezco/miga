@@ -21,7 +21,7 @@
   font-weight: 400;
   --green: #0b6346;
   --deep: #174b36;
-  --muted: #6d786e;
+  --muted: #52604e;
   --line: #e5e7dd;
   --radius: 22px;
 }
@@ -276,7 +276,7 @@ main {
   font-size: 0.66rem;
   letter-spacing: 0.15em;
   font-weight: 600;
-  color: #71806c;
+  color: var(--muted);
 }
 .home-heading h1 {
   margin: 0 0 16px;
@@ -321,7 +321,7 @@ main {
 .overline {
   font-size: 0.58rem;
   letter-spacing: 0.16em;
-  color: #6c8060;
+  color: var(--muted);
   font-weight: 600;
 }
 .hero-copy h2 {
@@ -420,7 +420,7 @@ main {
   font-family: Georgia, serif;
   font-style: italic;
   font-size: 0.78rem;
-  color: #71865d;
+  color: var(--muted);
   transform: rotate(-4deg);
   margin-top: -5px;
 }
@@ -657,7 +657,7 @@ main {
 }
 .quick-content p {
   line-height: 1.7;
-  color: #8a9081;
+  color: var(--muted);
 }
 .card-link {
   display: inline-flex;
@@ -711,7 +711,7 @@ main {
   justify-content: center;
   gap: 6px;
   font-size: 0.65rem;
-  color: #939b89;
+  color: var(--muted);
   margin-top: 26px;
   text-align: center;
 }
@@ -2467,8 +2467,7 @@ textarea::placeholder {
   .mobile-bottom-nav {
     position: fixed;
     inset: auto 0 0;
-    background: #fffef9f5;
-    backdrop-filter: blur(12px);
+    background: #fffef9;
     border-top: 1px solid #e2e6d9;
     justify-content: space-around;
     align-items: center;
@@ -2483,7 +2482,7 @@ textarea::placeholder {
     gap: 4px;
     font-size: 0.61rem;
     min-width: 60px;
-    color: #87917d;
+    color: var(--muted);
     padding: 3px 12px;
     border-radius: 11px;
   }
