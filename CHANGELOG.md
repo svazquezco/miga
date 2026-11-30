@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.1](https://github.com/svazquezco/miga/compare/v0.3.0...v0.3.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* improve mobile contrast and initial loading ([6062e16](https://github.com/svazquezco/miga/commit/6062e164cddb16d40b7cc5cf2b91dd42c17125a1))
+* improve mobile contrast and initial loading ([1e7cfdd](https://github.com/svazquezco/miga/commit/1e7cfdd2054790c162900351ad0451b42f6d43b8))
+
 ## [0.3.0](https://github.com/svazquezco/miga/compare/v0.2.0...v0.3.0) (2026-11-22)
 
 
