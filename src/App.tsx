@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { version } from '../package.json';
 import {
   Home as HomeIcon,
@@ -15,17 +15,27 @@ import {
   Download,
 } from 'lucide-react';
 import { Home } from './pages/Home';
-import { Guide } from './pages/Guide';
-import { Assistant } from './pages/Assistant';
-import { Calculator } from './pages/Calculator';
-import { History } from './pages/History';
-import { Settings } from './pages/Settings';
 import { BrandMark } from './components/Illustrations';
-import { FeedingModal } from './components/FeedingModal';
 import { Notice } from './components/UI';
 import { STORAGE_KEY, browserStorage, createJournal, withJournalLock } from './storage/local';
 import type { SaveResult } from './storage/local';
 import type { Page, PageProps, FeedRequest } from './types';
+
+const Guide = lazy(() => import('./pages/Guide').then(({ Guide }) => ({ default: Guide })));
+const Assistant = lazy(() =>
+  import('./pages/Assistant').then(({ Assistant }) => ({ default: Assistant })),
+);
+const Calculator = lazy(() =>
+  import('./pages/Calculator').then(({ Calculator }) => ({ default: Calculator })),
+);
+const History = lazy(() => import('./pages/History').then(({ History }) => ({ default: History })));
+const Settings = lazy(() =>
+  import('./pages/Settings').then(({ Settings }) => ({ default: Settings })),
+);
+const FeedingModal = lazy(() =>
+  import('./components/FeedingModal').then(({ FeedingModal }) => ({ default: FeedingModal })),
+);
+
 interface InstallPrompt extends Event {
   prompt(): Promise<void>;
   userChoice: Promise<{ outcome: string }>;
@@ -287,38 +297,40 @@ export default function App() {
             </Notice>
           )}
           {page === 'home' && <Home {...props} />}
-          {page === 'guide' && <Guide key={routeKey} {...props} />}
-          {page === 'assistant' && <Assistant key={routeKey} {...props} onFeed={setFeed} />}
-          {page === 'calculator' && (
-            <>
-              {recoveryCalculator && (
-                <a className="text-button" href="#assistant">
-                  Volver al asistente
-                </a>
-              )}
-              {recoveryCalculator && data.recovery?.stage !== 'start' ? (
-                <Notice>Vuelve al asistente para consultar el estado de la recuperación.</Notice>
-              ) : (
-                <Calculator
-                  key={routeKey}
-                  {...props}
-                  initialActivity={recoveryCalculator ? 'unknown' : 'active'}
-                  onFeed={(request) =>
-                    setFeed(recoveryCalculator ? { ...request, recoveryStage: 'start' } : request)
-                  }
-                />
-              )}
-            </>
-          )}
-          {page === 'history' && <History key={routeKey} {...props} />}
-          {page === 'settings' && (
-            <Settings
-              {...props}
-              onExport={() => exportData()}
-              onInstall={() => void installApp()}
-              canInstall={!!install}
-            />
-          )}
+          <Suspense fallback={<p role="status">Cargando…</p>}>
+            {page === 'guide' && <Guide key={routeKey} {...props} />}
+            {page === 'assistant' && <Assistant key={routeKey} {...props} onFeed={setFeed} />}
+            {page === 'calculator' && (
+              <>
+                {recoveryCalculator && (
+                  <a className="text-button" href="#assistant">
+                    Volver al asistente
+                  </a>
+                )}
+                {recoveryCalculator && data.recovery?.stage !== 'start' ? (
+                  <Notice>Vuelve al asistente para consultar el estado de la recuperación.</Notice>
+                ) : (
+                  <Calculator
+                    key={routeKey}
+                    {...props}
+                    initialActivity={recoveryCalculator ? 'unknown' : 'active'}
+                    onFeed={(request) =>
+                      setFeed(recoveryCalculator ? { ...request, recoveryStage: 'start' } : request)
+                    }
+                  />
+                )}
+              </>
+            )}
+            {page === 'history' && <History key={routeKey} {...props} />}
+            {page === 'settings' && (
+              <Settings
+                {...props}
+                onExport={() => exportData()}
+                onInstall={() => void installApp()}
+                canInstall={!!install}
+              />
+            )}
+          </Suspense>
         </main>
         <footer className={page === 'settings' ? 'site-footer settings-footer' : 'site-footer'}>
           <span className="footer-brand">
@@ -353,12 +365,14 @@ export default function App() {
           ))}
       </nav>
       {feed && (
-        <FeedingModal
-          {...props}
-          request={feed}
-          onClose={() => setFeed(null)}
-          onSaved={feed.recoveryStage ? () => navigate('assistant') : undefined}
-        />
+        <Suspense fallback={null}>
+          <FeedingModal
+            {...props}
+            request={feed}
+            onClose={() => setFeed(null)}
+            onSaved={feed.recoveryStage ? () => navigate('assistant') : undefined}
+          />
+        </Suspense>
       )}
       <div className={`toast ${toast ? 'visible' : ''}`} role="status">
         {toast && (
